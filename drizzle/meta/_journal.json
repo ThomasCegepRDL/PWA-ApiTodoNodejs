@@ -8,6 +8,41 @@
       "when": 1792607596259,
       "tag": "0000_deep_blade",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1793635420172,
+      "tag": "0001_funny_santa_claus",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1794238471087,
+      "tag": "0002_early_magik",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1794839698229,
+      "tag": "0003_robust_boomer",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1795104578761,
+      "tag": "0004_foamy_jack_power",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1795440608560,
+      "tag": "0005_stale_spectrum",
+      "breakpoints": true
     }
   ]
 }

@@ -17,7 +17,7 @@ export class TodoService {
     return await todoRepository.findById(id);
   }
 
-  async createTodo(data: CreateTodoRequest)/* UNCOMMENT ME: Promise<Todo>*/ {
+  async createTodo(data: CreateTodoRequest): Promise<Todo> {
 
     // Dans le service, on crée un bel objet tout propre à partir des données reçues.
     // On génère un ID unique pour le todo.
@@ -35,6 +35,13 @@ export class TodoService {
     // };
     // On appel le repo pour créer le todo.
     // Ensuite, on retourne le todo créé au contrôleur.
+    return await todoRepository.create({
+      id,
+      text: data.text,
+      isCompleted: false,
+      createdAt: now,
+      updatedAt: now,
+    });
   }
 
   async updateTodo(id: string, data: UpdateTodoRequest) :Promise<Todo | null> {

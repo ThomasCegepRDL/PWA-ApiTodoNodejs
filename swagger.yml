@@ -1,13 +1,363 @@
+#le swagger est fait par l'ia
 openapi: 3.0.0
+
 info:
   title: Todo API
   version: 1.0.0
+  description: API de gestion des utilisateurs, chambres, réservations et todos
+
 servers:
-- url: http://localhost:3001/api/
+  - url: http://localhost:3001/api/
+
 paths:
+
+  # =========================
+  # AUTHENTICATION
+  # =========================
+
+  /auth/register:
+    post:
+      summary: Register a new user
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: user@example.com
+                password:
+                  type: string
+                  example: password123
+                firstName:
+                  type: string
+                  example: Thomas
+                lastName:
+                  type: string
+                  example: Chopin
+              required:
+                - email
+                - password
+                - firstName
+                - lastName
+      responses:
+        201:
+          description: User successfully registered
+        400:
+          description: Bad request
+
+  /auth/login:
+    post:
+      summary: Login
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: user@example.com
+                password:
+                  type: string
+                  example: password123
+              required:
+                - email
+                - password
+      responses:
+        200:
+          description: Successfully logged in
+        401:
+          description: Invalid credentials
+        400:
+          description: Bad request
+
+  /auth/logout:
+    post:
+      summary: Logout
+      tags:
+        - Authentication
+      responses:
+        204:
+          description: Successfully logged out
+
+  /auth/me:
+    get:
+      summary: Get current authenticated user
+      tags:
+        - Authentication
+      responses:
+        200:
+          description: Current user
+        401:
+          description: Unauthorized
+
+
+  # =========================
+  # BEDROOMS
+  # =========================
+
+  /bedroom/getall:
+    get:
+      summary: Get all bedrooms
+      tags:
+        - Bedrooms
+      responses:
+        200:
+          description: List of all bedrooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /bedroom/getbyid/{id}:
+    get:
+      summary: Get a bedroom by ID
+      tags:
+        - Bedrooms
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Bedroom ID
+          schema:
+            type: string
+      responses:
+        200:
+          description: Bedroom found
+          content:
+            application/json:
+              schema:
+                type: object
+        404:
+          description: Bedroom not found
+
+  /bedroom/getbytype/{type}:
+    get:
+      summary: Get bedrooms by type
+      tags:
+        - Bedrooms
+      parameters:
+        - name: type
+          in: path
+          required: true
+          description: Bedroom type
+          schema:
+            type: string
+            example: double
+      responses:
+        200:
+          description: Bedrooms found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        404:
+          description: No bedrooms found
+
+  /bedroom/create:
+    post:
+      summary: Create a new bedroom
+      tags:
+        - Bedrooms
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  example: double
+                price:
+                  type: number
+                  example: 120.50
+                capacity:
+                  type: integer
+                  example: 2
+              required:
+                - type
+                - price
+                - capacity
+      responses:
+        201:
+          description: Bedroom created
+        400:
+          description: Bad request
+
+
+  # =========================
+  # RESERVATIONS
+  # =========================
+
+  /reservation/getall:
+    get:
+      summary: Get all reservations
+      tags:
+        - Reservations
+      responses:
+        200:
+          description: List of all reservations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /reservation/create:
+    post:
+      summary: Create a new reservation
+      tags:
+        - Reservations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                bedroomId:
+                  type: string
+                  example: 550e8400-e29b-41d4-a716-446655440000
+                nbClients:
+                  type: integer
+                  example: 2
+                userId:
+                  type: string
+                  example: 550e8400-e29b-41d4-a716-446655440001
+                startDate:
+                  type: string
+                  format: date-time
+                  example: "2026-12-01T14:00:00.000Z"
+                endDate:
+                  type: string
+                  format: date-time
+                  example: "2026-12-05T11:00:00.000Z"
+              required:
+                - bedroomId
+                - nbClients
+                - userId
+                - startDate
+                - endDate
+      responses:
+        201:
+          description: Reservation created
+        400:
+          description: Bad request
+        404:
+          description: Bedroom or user not found
+  /reservation/cancel/{id}:
+    patch:
+      summary: Cancel a reservation
+      tags:
+        - Reservations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Reservation ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isCanceled:
+                  type: boolean
+                  example: true
+              required:
+                - isCanceled
+      responses:
+        204:
+          description: Reservation canceled
+        400:
+          description: Bad request
+        404:
+          description: Reservation not found
+  /reservation/update/{id}:
+    patch:
+      summary: Update a reservation
+      tags:
+        - Reservations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Reservation ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nbClients:
+                  type: integer
+                  example: 3
+                startDate:
+                  type: string
+                  format: date-time
+                  example: "2026-12-02T14:00:00.000Z"
+                endDate:
+                  type: string
+                  format: date-time
+                  example: "2026-12-06T11:00:00.000Z"
+      responses:
+        204:
+          description: Reservation updated
+        400:
+          description: Bad request
+        404:
+          description: Reservation not found
+  /reservation/getbyid/{id}:
+    get:
+      summary: Get a reservation by ID
+      tags:
+        - Reservations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Reservation ID
+          schema:
+            type: string
+      responses:
+        200:
+          description: Reservation found
+          content:
+            application/json:
+              schema:
+                type: object
+        404:
+          description: Reservation not found
+
+  # =========================
+  # TODOS
+  # =========================
+
   /todos:
     get:
       summary: Get all todos
+      tags:
+        - Todos
       responses:
         200:
           description: Successful response
@@ -24,9 +374,12 @@ paths:
                   createdAt: "2023-10-19T00:00:00.000Z"
                   updatedAt: "2023-10-19T00:00:00.000Z"
                   text: "todo not completed"
+
   /todo:
     post:
       summary: Create a new todo
+      tags:
+        - Todos
       requestBody:
         required: true
         content:
@@ -36,22 +389,13 @@ paths:
               properties:
                 text:
                   type: string
+                  example: Complete my project
       responses:
         201:
           description: Todo created
-          content:
-            application/json:
-              example:
-                - id: "550e8400-e29b-41d4-a716-446655440000"
-                  isCompleted: true
-                  createdAt: "2023-10-19T00:00:00.000Z"
-                  updatedAt: "2023-10-19T00:00:00.000Z"
-                  text: "todo completed"
         400:
           description: Bad request
-          content:
-            text/plain:
-              example: "Bad todo"
+
   /todo/{id}:
     parameters:
       - name: id
@@ -60,8 +404,11 @@ paths:
         description: The ID of the todo
         schema:
           type: string
+
     patch:
-      summary: Update a todo's completion status
+      summary: Update a todo
+      tags:
+        - Todos
       requestBody:
         required: true
         content:
@@ -71,23 +418,26 @@ paths:
               properties:
                 isCompleted:
                   type: boolean
+                  example: true
                 text:
                   type: string
+                  example: Updated todo
       responses:
         204:
           description: Todo patched
         400:
           description: Bad request
-          content:
-            text/plain:
-              example: "Bad todo"
+        404:
+          description: Todo not found
+
     delete:
       summary: Delete a todo
+      tags:
+        - Todos
       responses:
         204:
           description: Todo deleted
         400:
           description: Bad request
-          content:
-            text/plain:
-              example: "Bad todo"
+        404:
+          description: Todo not found
