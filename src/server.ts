@@ -4,11 +4,16 @@ import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
 import yaml from 'yamljs';
 import dotenv from 'dotenv';
+import crypto from 'crypto';
 import path from 'path';
+import cron from 'node-cron';
 
-import { createTodoRoutes } from './routes/todo.routes';
+
 import { createHealthRoutes } from './routes/health.routes';
 import { errorHandler } from './middleware/error.middleware';
+import { reservationRouter } from './routes/reservation.routes';
+import { bedroomRouter } from './routes/bedroom.routes';
+import { authRouter } from './routes/auth.routes'; 
 
 dotenv.config();
 
@@ -24,13 +29,33 @@ app.use(cors({
 app.use(express.json());
 
 
-app.use('/api', createTodoRoutes());
+app.use('/api/reservations', reservationRouter());
+app.use('/api/bedrooms', bedroomRouter());
+app.use('/api/auth', authRouter());
 app.use('/', createHealthRoutes());
 
 // if (process.env.NODE_ENV === 'development') {
 //   const swaggerDocument = yaml.load(path.join(__dirname, '../swagger.yml'));
 //   app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 // }
+
+if(process.env.NODE_ENV !== 'production') {
+  const swaggerDocument = yaml.load(path.resolve('swagger.yml'));
+  app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+}
+
+cron.schedule('*/1 * * * *', async () => {
+  console.log('Cron task executed every minute', new Date().toISOString());
+});
+
+console.log(`JWT_TOKEN: ${process.env.JWT_TOKEN}`);
+
+
+const appId = 'app_' + crypto.randomBytes(16).toString('hex')
+const appSecret = crypto.randomBytes(32).toString('hex')
+
+const clientId = 'client_' + crypto.randomBytes(16).toString('hex')
+const clientSecret = crypto.randomBytes(32).toString('hex') 
 
 app.get('/ping', (req, res) => {
   res.json({ message: 'pong', timestamp: new Date().toISOString() });

@@ -1,5 +1,5 @@
 import {db} from '../db/connection'
-import {User, UserResponse} from '../types/user.types'
+import {User, UserResponse, UserQuatrivago} from '../types/user.types'
 import {users, userRoles} from '../db/schema'
 import {eq} from "drizzle-orm";
 
@@ -44,4 +44,18 @@ export class AuthRepository {
 
     return result;
   }
+/*
+  async createUserQuatrivago(user: UserQuatrivago): Promise<void> {
+    await db.insert(users).values(user);
+  }
+
+  async findUserQuatrivagoByEmail(email: string): Promise<UserQuatrivago | null> {
+    const result = await db.select().from(users).where(eq(users.email, email));
+    return result[0] || null;
+  }
+
+  async createAppCredentials(appId: string, appSecret: string, clientId: string, clientSecret: string): Promise<void> {
+    await db.insert(users).values({ appId, appSecret, clientId, clientSecret });
+  }
+    */
 }

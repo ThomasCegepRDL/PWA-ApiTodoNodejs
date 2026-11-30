@@ -29,3 +29,13 @@ export interface UserResponse {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export interface UserQuatrivago {
+  email: string;
+  password: string;
+  roleId: string;
+  appId: string;
+  appSecret: string;
+  clientId: string;
+  clientSecret: string;
+}

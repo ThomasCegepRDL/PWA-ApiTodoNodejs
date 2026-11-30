@@ -1,5 +1,5 @@
 import { AuthRepository } from "../repositories/auth.repository";
-import { User, LoginUserRequest, RegisterUserRequest, UserResponse } from '../types/user.types'
+import { User, LoginUserRequest, RegisterUserRequest, UserResponse, UserQuatrivago } from '../types/user.types'
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
 import { generateToken } from '../utils/jwt';
@@ -76,4 +76,16 @@ export class AuthService {
     const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
     return regex.test(password);
   }
+/*
+  async createUserQuatrivago(user: UserQuatrivago): Promise<void> {
+    await authRepository.createUserQuatrivago(user);
+  }
+
+  async findUserQuatrivagoByEmail(email: string): Promise<UserQuatrivago | null> {
+    return authRepository.findUserQuatrivagoByEmail(email); 
+  }
+
+  async createAppCredentials(appId: string, appSecret: string, clientId: string, clientSecret: string): Promise<void> {
+    await authRepository.createAppCredentials(appId, appSecret, clientId, clientSecret);
+  }*/
 }

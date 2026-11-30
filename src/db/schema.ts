@@ -23,10 +23,10 @@ export const users = mysqlTable('users', {
   roleId: varchar('roleId', {length: 36}).notNull().references(() => userRoles.id),
   createdAt: timestamp('createdAt', { fsp: 3 }).defaultNow().notNull(),
   updatedAt: timestamp('updatedAt', { fsp: 3 }).defaultNow().onUpdateNow().notNull(),
-  //appId: varchar('appId', {length: 50}).notNull(),
-  //appSecret: varchar('appSecret', {length: 255}).notNull()
-  //clientId: varchar('clientId', {length: 50}).notNull(),
-  //clientSecret: varchar('clientSecret', {length: 255}).notNull()
+  // appId: varchar('appId', {length: 50}).notNull(),
+  // appSecret: varchar('appSecret', {length: 255}).notNull(),
+  // clientId: varchar('clientId', {length: 50}).notNull(),
+  // clientSecret: varchar('clientSecret', {length: 255}).notNull()
 });
 
 
@@ -47,7 +47,7 @@ export const bedroomsTypes = mysqlTable('bedroomsTypes', {
 export const bedRooms = mysqlTable('bedrooms', {
   id: varchar('id', { length: 36 }).primaryKey(),
   bedroomNumber: int('bedroomNumber').notNull(),
-  bedroomType: varchar('bedroomType', {length: 50}).notNull().references(() => bedroomsTypes.id),
+  bedroomType: varchar('bedroomType', {length: 50}).notNull(),
   description: varchar('description', {length: 500}).notNull(),
   nbMaxClients: int('nbMaxClients').notNull(),
   sizeInMeterSquare: decimal('sizeInMeterSquare', { precision: 10, scale: 2, mode: 'number' } ).notNull(),
