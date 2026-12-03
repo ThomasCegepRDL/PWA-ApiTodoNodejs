@@ -11,7 +11,9 @@ export class BankService {
     const response = await fetch('https://banque.maxymlevesque.com/transaction/payment/', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'APP_ID': process.env.APP_ID || '',
+        'CLIENT_ID': process.env.CLIENT_ID || '',
       },
       body: JSON.stringify(payload)
     });

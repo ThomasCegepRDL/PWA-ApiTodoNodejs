@@ -51,11 +51,7 @@ cron.schedule('*/1 * * * *', async () => {
 console.log(`JWT_TOKEN: ${process.env.JWT_TOKEN}`);
 
 
-const appId = 'app_' + crypto.randomBytes(16).toString('hex')
-const appSecret = crypto.randomBytes(32).toString('hex')
 
-const clientId = 'client_' + crypto.randomBytes(16).toString('hex')
-const clientSecret = crypto.randomBytes(32).toString('hex') 
 
 app.get('/ping', (req, res) => {
   res.json({ message: 'pong', timestamp: new Date().toISOString() });
