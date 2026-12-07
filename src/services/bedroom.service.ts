@@ -45,4 +45,8 @@ export class BedroomService {
 
         return savedBedroom;
     }
+
+    async getAllBedroomsByQuatrivago(bedroomType: string): Promise<Bedroom[]> {
+        return bedroomRepository.findAllByQuatrivago(bedroomType);
+    }
 }

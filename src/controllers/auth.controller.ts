@@ -29,14 +29,9 @@ export class AuthController {
   login = async (req: Request, res: Response, next: NextFunction) => {
     const users = req.body as LoginUserRequest;
     try {
-      const user = await authService.verifyLoginUser(users);
-      if (!user) {
-        const token = await authService.loginUser(user);
-        res.cookie('jwtToken', token, { httpOnly: true, secure: true, sameSite: 'none', path: '/' , maxAge: 24 * 60 * 60 * 1000 });
-        res.status(200).json({ message: 'Login successful', token: token });
-      } else {
-        res.status(200).json({ message: 'Login successful', token: generateToken(user) });
-      }
+      const token = await authService.loginUser(users);
+      res.cookie('jwtToken', token, { httpOnly: true, secure: true, sameSite: 'none', path: '/' , maxAge: 24 * 60 * 60 * 1000 });
+      res.status(200).json({ message: 'Login successful', token: token });
     } catch (error) {
       next(error);
     }

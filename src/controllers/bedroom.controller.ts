@@ -51,4 +51,14 @@ export class BedroomController {
             next(error);
         }
     }
+
+    async getAllBedroomsByQuatrivago(req: Request, res: Response, next: NextFunction) {
+        try {
+            const bedroomType = Array.isArray(req.params.type) ? req.params.type[0] : req.params.type;
+            const bedrooms = await bedroomService.getAllBedroomsByQuatrivago(bedroomType);
+            res.status(200).json(bedrooms);
+        } catch (error) {
+            next(error);
+        }
+    }
 }

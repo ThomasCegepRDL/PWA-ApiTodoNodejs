@@ -1,4 +1,4 @@
-/*
+
 import { Response } from "express";
 
 export const AUTH_COOKIE_NAME = "token";
@@ -19,4 +19,4 @@ export function clearAuthCookie(res: Response){
     sameSite: "strict",
     path: "/",
   });
-}*/
+}

@@ -13,7 +13,9 @@ import { createHealthRoutes } from './routes/health.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { reservationRouter } from './routes/reservation.routes';
 import { bedroomRouter } from './routes/bedroom.routes';
-import { authRouter } from './routes/auth.routes'; 
+import { authRouter } from './routes/auth.routes';
+import { todoRouter } from './routes/todo.routes';
+import { AUTH_COOKIE_NAME } from './utils/cookies';
 
 dotenv.config();
 
@@ -32,6 +34,7 @@ app.use(express.json());
 app.use('/api/reservations', reservationRouter());
 app.use('/api/bedrooms', bedroomRouter());
 app.use('/api/auth', authRouter());
+app.use('/api/todos', todoRouter());
 app.use('/', createHealthRoutes());
 
 // if (process.env.NODE_ENV === 'development') {
@@ -44,13 +47,7 @@ if(process.env.NODE_ENV !== 'production') {
   app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 }
 
-cron.schedule('*/1 * * * *', async () => {
-  console.log('Cron task executed every minute', new Date().toISOString());
-});
-
 console.log(`JWT_TOKEN: ${process.env.JWT_TOKEN}`);
-
-
 
 
 app.get('/ping', (req, res) => {

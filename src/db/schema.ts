@@ -71,7 +71,7 @@ export const reservations = mysqlTable('reservations', {
   id: varchar('id', { length: 36 }).primaryKey(),
   bedroomId: varchar('bedroomId', {length: 36}).notNull().references(() => bedRooms.id),
   nbClients: int('nbClients').notNull(),
-  totalPrice: decimal('totalPrice', { precision: 10, scale: 2, mode: 'number' }).notNull(),
+  //totalPrice: decimal('totalPrice', { precision: 10, scale: 2, mode: 'number' }).notNull(),
   userId: varchar('userId', {length: 36}).notNull().references(() => users.id),
   startDate: timestamp('startDate', { fsp: 3 }).notNull(),
   endDate: timestamp('endDate', { fsp: 3 }).notNull(),

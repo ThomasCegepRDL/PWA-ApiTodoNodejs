@@ -1,5 +1,6 @@
 import {Router} from "express";
 import {BedroomController} from "../controllers/bedroom.controller";
+import { apiMiddleware } from "../middleware/api.middleware";
 
 export const bedroomRouter = (): Router => {
   const router = Router();
@@ -9,6 +10,7 @@ export const bedroomRouter = (): Router => {
   router.get("/getbyid/:id", bedroomController.getBedroomById);
   router.get("/getbytype/:type", bedroomController.getBedroomByType);
   router.post("/createbedroom", bedroomController.createBedroom);
+  router.get("/getallbyquatrivago", apiMiddleware, bedroomController.getAllBedroomsByQuatrivago);
 
   return router;
 };

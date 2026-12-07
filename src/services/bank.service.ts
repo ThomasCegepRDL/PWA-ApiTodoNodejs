@@ -8,7 +8,7 @@ export class BankService {
     // Appel à l'API de paiement externe
     const payload = { transactionId, userEmail: user.email, userPassword: user.password };
     
-    const response = await fetch('https://banque.maxymlevesque.com/transaction/payment/', {
+     const response = await fetch('https://banque.maximlevesque.com/api/transactions/payment', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

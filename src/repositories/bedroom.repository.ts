@@ -58,4 +58,9 @@ export class BedroomRepository {
             updatedAt: bedroom.updatedAt,
         };
     }
+
+    async findAllByQuatrivago(bedroomType: string): Promise<Bedroom[]> {
+        const result = await db.select().from(bedRooms).where(eq(bedRooms.bedroomType, bedroomType));
+        return result.map(this.mapBedroom).filter((bedroom): bedroom is Bedroom => bedroom !== null);
+    }
 }

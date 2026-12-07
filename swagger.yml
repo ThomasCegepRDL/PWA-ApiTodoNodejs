@@ -7,7 +7,7 @@ info:
   description: API de gestion des utilisateurs, chambres, réservations et todos
 
 servers:
-  - url: http://localhost:3001/api/
+  - url: http://localhost:3001
 
 paths:
 
@@ -15,7 +15,7 @@ paths:
   # AUTHENTICATION
   # =========================
 
-  /auth/register:
+  /api/auth/register:
     post:
       summary: Register a new user
       tags:
@@ -50,7 +50,7 @@ paths:
         400:
           description: Bad request
 
-  /auth/login:
+  /api/auth/login:
     post:
       summary: Login
       tags:
@@ -79,7 +79,7 @@ paths:
         400:
           description: Bad request
 
-  /auth/logout:
+  /api/auth/logout:
     post:
       summary: Logout
       tags:
@@ -88,7 +88,7 @@ paths:
         204:
           description: Successfully logged out
 
-  /auth/me:
+  /api/auth/me:
     get:
       summary: Get current authenticated user
       tags:
@@ -104,7 +104,7 @@ paths:
   # BEDROOMS
   # =========================
 
-  /bedroom/getall:
+  /api/bedrooms/getall:
     get:
       summary: Get all bedrooms
       tags:
@@ -119,7 +119,7 @@ paths:
                 items:
                   type: object
 
-  /bedroom/getbyid/{id}:
+  /api/bedrooms/getbyid/{id}:
     get:
       summary: Get a bedroom by ID
       tags:
@@ -141,7 +141,7 @@ paths:
         404:
           description: Bedroom not found
 
-  /bedroom/getbytype/{type}:
+  /api/bedrooms/getbytype/{type}:
     get:
       summary: Get bedrooms by type
       tags:
@@ -166,7 +166,7 @@ paths:
         404:
           description: No bedrooms found
 
-  /bedroom/create:
+  /api/bedrooms/createbedroom:
     post:
       summary: Create a new bedroom
       tags:
@@ -197,12 +197,27 @@ paths:
         400:
           description: Bad request
 
+  /api/bedrooms/getallbyquatrivago:
+    get:
+      summary: Get all bedrooms from Quatrivago
+      tags:
+        - Bedrooms
+      responses:
+        200:
+          description: List of bedrooms from Quatrivago
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
 
   # =========================
   # RESERVATIONS
   # =========================
 
-  /reservation/getall:
+  /api/reservations/getAll:
     get:
       summary: Get all reservations
       tags:
@@ -217,7 +232,7 @@ paths:
                 items:
                   type: object
 
-  /reservation/create:
+  /api/reservations/createReservation:
     post:
       summary: Create a new reservation
       tags:
@@ -259,7 +274,8 @@ paths:
           description: Bad request
         404:
           description: Bedroom or user not found
-  /reservation/cancel/{id}:
+
+  /api/reservations/cancel/{id}:
     patch:
       summary: Cancel a reservation
       tags:
@@ -290,18 +306,12 @@ paths:
           description: Bad request
         404:
           description: Reservation not found
-  /reservation/update/{id}:
+
+  /api/reservations/update:
     patch:
       summary: Update a reservation
       tags:
         - Reservations
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: Reservation ID
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -309,6 +319,9 @@ paths:
             schema:
               type: object
               properties:
+                id:
+                  type: string
+                  example: 550e8400-e29b-41d4-a716-446655440000
                 nbClients:
                   type: integer
                   example: 3
@@ -320,6 +333,8 @@ paths:
                   type: string
                   format: date-time
                   example: "2026-12-06T11:00:00.000Z"
+              required:
+                - id
       responses:
         204:
           description: Reservation updated
@@ -327,33 +342,12 @@ paths:
           description: Bad request
         404:
           description: Reservation not found
-  /reservation/getbyid/{id}:
-    get:
-      summary: Get a reservation by ID
-      tags:
-        - Reservations
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: Reservation ID
-          schema:
-            type: string
-      responses:
-        200:
-          description: Reservation found
-          content:
-            application/json:
-              schema:
-                type: object
-        404:
-          description: Reservation not found
 
   # =========================
   # TODOS
   # =========================
 
-  /todos:
+  /api/todos:
     get:
       summary: Get all todos
       tags:
@@ -363,19 +357,29 @@ paths:
           description: Successful response
           content:
             application/json:
-              example:
-                - id: "550e8400-e29b-41d4-a716-446655440000"
-                  isCompleted: true
-                  createdAt: "2023-10-19T00:00:00.000Z"
-                  updatedAt: "2023-10-19T00:00:00.000Z"
-                  text: "todo completed"
-                - id: "550e8400-e29b-41d4-a716-446655440001"
-                  isCompleted: false
-                  createdAt: "2023-10-19T00:00:00.000Z"
-                  updatedAt: "2023-10-19T00:00:00.000Z"
-                  text: "todo not completed"
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      example: "550e8400-e29b-41d4-a716-446655440000"
+                    isCompleted:
+                      type: boolean
+                      example: true
+                    createdAt:
+                      type: string
+                      format: date-time
+                      example: "2023-10-19T00:00:00.000Z"
+                    updatedAt:
+                      type: string
+                      format: date-time
+                      example: "2023-10-19T00:00:00.000Z"
+                    text:
+                      type: string
+                      example: "todo completed"
 
-  /todo:
     post:
       summary: Create a new todo
       tags:
@@ -390,54 +394,11 @@ paths:
                 text:
                   type: string
                   example: Complete my project
+              required:
+                - text
       responses:
         201:
           description: Todo created
         400:
           description: Bad request
 
-  /todo/{id}:
-    parameters:
-      - name: id
-        in: path
-        required: true
-        description: The ID of the todo
-        schema:
-          type: string
-
-    patch:
-      summary: Update a todo
-      tags:
-        - Todos
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                isCompleted:
-                  type: boolean
-                  example: true
-                text:
-                  type: string
-                  example: Updated todo
-      responses:
-        204:
-          description: Todo patched
-        400:
-          description: Bad request
-        404:
-          description: Todo not found
-
-    delete:
-      summary: Delete a todo
-      tags:
-        - Todos
-      responses:
-        204:
-          description: Todo deleted
-        400:
-          description: Bad request
-        404:
-          description: Todo not found
