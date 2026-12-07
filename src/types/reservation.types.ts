@@ -8,6 +8,7 @@ export interface Reservation {
   isCanceled: boolean;
   transactionId: string | null;
   status: string;
+  totalPrice: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -21,6 +22,7 @@ export interface CreateReservationRequest {
   isCanceled?: boolean;
   transactionId?: string | null;
   status?: string;
+  totalPrice: number;
 }
 
 export interface UpdateReservationRequest {

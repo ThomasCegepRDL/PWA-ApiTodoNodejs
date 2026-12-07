@@ -58,5 +58,25 @@ export class ReservationService {
     }
     return reservationRepository.cancelReservation(id);
   }
+
+  async bookByQuatrivago(reservation: CreateReservationRequest, discountPercentage: number = 15): Promise<ReservationResponse> {
+    const newReservationId = uuidv4();
+    const now = new Date();
+
+    const newReservation: Reservation = {
+      ...reservation,
+      id: newReservationId,
+      startDate: new Date(reservation.startDate),
+      endDate: new Date(reservation.endDate),
+      isCanceled: false,
+      transactionId: null,
+      status: "pending",
+      totalPrice: reservation.totalPrice * (1 - discountPercentage / 100),
+      createdAt: now,
+      updatedAt: now
+    };
+    await reservationRepository.bookByQuatrivago(newReservation, discountPercentage);
+    return newReservation;
+  }
   
 }

@@ -37,6 +37,15 @@ export class ReservationRepository {
     await db.update(reservations).set({ isCanceled: true }).where(eq(reservations.id, id));
     return this.findById(id);
   }
+
+  async bookByQuatrivago(reservationData: Reservation, discountPercentage: number = 15): Promise<CreateReservationRequest> {
+    const discountedReservation = {
+      ...reservationData,
+      totalPrice: reservationData.totalPrice * (1 - discountPercentage / 100)
+    };
+    await db.insert(reservations).values(discountedReservation);
+    return this.mapReservation(discountedReservation);
+  }
   
 
     private mapReservation(reservation: (typeof reservations.$inferSelect)): Reservation {
@@ -51,8 +60,11 @@ export class ReservationRepository {
             isCanceled: reservation.isCanceled,
             transactionId: reservation.transactionId,
             status: reservation.status,
+            totalPrice: reservation.totalPrice,
             createdAt: reservation.createdAt,
             updatedAt: reservation.updatedAt
         };
     }
+
+
 }

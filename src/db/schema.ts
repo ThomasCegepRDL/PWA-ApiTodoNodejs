@@ -23,10 +23,6 @@ export const users = mysqlTable('users', {
   roleId: varchar('roleId', {length: 36}).notNull().references(() => userRoles.id),
   createdAt: timestamp('createdAt', { fsp: 3 }).defaultNow().notNull(),
   updatedAt: timestamp('updatedAt', { fsp: 3 }).defaultNow().onUpdateNow().notNull(),
-  // appId: varchar('appId', {length: 50}).notNull(),
-  // appSecret: varchar('appSecret', {length: 255}).notNull(),
-  // clientId: varchar('clientId', {length: 50}).notNull(),
-  // clientSecret: varchar('clientSecret', {length: 255}).notNull()
 });
 
 
@@ -71,7 +67,7 @@ export const reservations = mysqlTable('reservations', {
   id: varchar('id', { length: 36 }).primaryKey(),
   bedroomId: varchar('bedroomId', {length: 36}).notNull().references(() => bedRooms.id),
   nbClients: int('nbClients').notNull(),
-  //totalPrice: decimal('totalPrice', { precision: 10, scale: 2, mode: 'number' }).notNull(),
+  totalPrice: decimal('totalPrice', { precision: 10, scale: 2, mode: 'number' }).notNull(),
   userId: varchar('userId', {length: 36}).notNull().references(() => users.id),
   startDate: timestamp('startDate', { fsp: 3 }).notNull(),
   endDate: timestamp('endDate', { fsp: 3 }).notNull(),

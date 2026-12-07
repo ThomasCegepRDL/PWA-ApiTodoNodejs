@@ -69,4 +69,15 @@ export class ReservationController {
       next(error);
     }
   }
+
+  async bookByQuatrivago(req: Request, res: Response, next: NextFunction) {
+    try {
+      const reservationData = req.body as CreateReservationRequest;
+      const discountPercentage = req.query.discountPercentage ? Number(req.query.discountPercentage) : 15;
+      const newReservation = await reservationService.bookByQuatrivago(reservationData, discountPercentage);
+      res.status(201).json(newReservation);
+    } catch (error) {
+      next(error);
+    }
+  }
 }
