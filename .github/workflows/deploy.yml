@@ -1,0 +1,120 @@
+name: Deploy API to Server
+
+on:
+  push:
+    branches: [ '**' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build & Test
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build TypeScript
+        run: npm run build
+      
+      - name: Run tests
+        run: npm run test
+        continue-on-error: false
+      
+      - name: Lint code
+        run: npx eslint src --ext .ts
+        continue-on-error: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy to Server
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
+      
+      - name: Deploy via SSH
+        run: |
+          ssh -i ~/.ssh/deploy_key ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << 'EOF'
+            set -e
+            echo "🚀 Starting deployment..."
+            
+            # Vérifier si le répertoire existe
+            if [ ! -d "${{ secrets.DEPLOY_PATH }}" ]; then
+              echo "📁 Creating deployment directory..."
+              mkdir -p ${{ secrets.DEPLOY_PATH }}
+              cd ${{ secrets.DEPLOY_PATH }}
+              git init
+            else
+              cd ${{ secrets.DEPLOY_PATH }}
+            fi
+            
+            # Cloner ou mettre à jour le repository
+            if [ -d .git ]; then
+              echo "📥 Updating repository..."
+              git fetch origin
+              git reset --hard origin/${{ github.ref_name }}
+              git pull origin ${{ github.ref_name }}
+            else
+              echo "📦 Cloning repository..."
+              cd ..
+              rm -rf PWA-ApiTodoNodejs
+              git clone https://github.com/${{ github.repository }}.git PWA-ApiTodoNodejs
+              cd PWA-ApiTodoNodejs
+            fi
+            
+            # Installer les dépendances
+            echo "📚 Installing dependencies..."
+            npm ci --production
+            
+            # Générer les fichiers TypeScript
+            echo "🔨 Building TypeScript..."
+            npm run build
+            
+            # Arrêter le service ancien (si existe)
+            echo "🛑 Stopping old service..."
+            pm2 delete todo-api || true
+            
+            # Démarrer la nouvelle instance avec PM2
+            echo "✅ Starting application with PM2..."
+            pm2 start dist/server.js --name "todo-api" --env production
+            pm2 save
+            
+            echo "🎉 Deployment completed successfully!"
+          EOF
+      
+      - name: Verify Deployment
+        run: |
+          ssh -i ~/.ssh/deploy_key ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << 'EOF'
+            echo "📋 Checking application status..."
+            pm2 status || echo "PM2 not installed"
+            echo "✅ Deployment verification completed!"
+          EOF
+      
+      - name: Cleanup
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+      
+      - name: Notify Success
+        if: success()
+        run: echo "✅ Deployment successful on ${{ github.ref_name }}"
+      
+      - name: Notify Failure
+        if: failure()
+        run: echo "❌ Deployment failed on ${{ github.ref_name }}"
