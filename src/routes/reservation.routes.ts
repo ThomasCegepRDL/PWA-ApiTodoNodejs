@@ -9,7 +9,7 @@ export const reservationRouter = (): Router => {
   router.post("/createReservation", reservationController.createReservation.bind(reservationController));
   router.patch("/update", reservationController.updateReservation.bind(reservationController));
   router.patch("/cancel/:id", reservationController.cancelReservation.bind(reservationController));
-  router.post("/bookByQuatrivalgo", apiMiddleware,reservationController.bookByQuatrivago.bind(reservationController));
+  router.post("/bookByQuatrivago", apiMiddleware,reservationController.bookByQuatrivago.bind(reservationController));
 
   return router;
 };

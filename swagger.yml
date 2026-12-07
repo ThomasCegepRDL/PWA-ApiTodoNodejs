@@ -9,6 +9,14 @@ info:
 servers:
   - url: http://localhost:3001
 
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT obtenu avec /api/auth/login
+
 paths:
 
   # =========================
@@ -84,6 +92,8 @@ paths:
       summary: Logout
       tags:
         - Authentication
+      security:
+        - BearerAuth: []
       responses:
         204:
           description: Successfully logged out
@@ -93,6 +103,8 @@ paths:
       summary: Get current authenticated user
       tags:
         - Authentication
+      security:
+        - BearerAuth: []
       responses:
         200:
           description: Current user
@@ -171,6 +183,8 @@ paths:
       summary: Create a new bedroom
       tags:
         - Bedrooms
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -202,6 +216,17 @@ paths:
       summary: Get all bedrooms from Quatrivago
       tags:
         - Bedrooms
+      parameters:
+        - name: app_id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: client_id
+          in: header
+          required: true
+          schema:
+            type: string
       responses:
         200:
           description: List of bedrooms from Quatrivago
@@ -211,6 +236,10 @@ paths:
                 type: array
                 items:
                   type: object
+        400:
+          description: Missing app_id or client_id
+        401:
+          description: Invalid app_id or client_id
 
 
   # =========================
@@ -222,6 +251,8 @@ paths:
       summary: Get all reservations
       tags:
         - Reservations
+      security:
+        - BearerAuth: []
       responses:
         200:
           description: List of all reservations
@@ -237,6 +268,8 @@ paths:
       summary: Create a new reservation
       tags:
         - Reservations
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -280,6 +313,8 @@ paths:
       summary: Cancel a reservation
       tags:
         - Reservations
+      security:
+        - BearerAuth: []
       parameters:
         - name: id
           in: path
@@ -312,6 +347,8 @@ paths:
       summary: Update a reservation
       tags:
         - Reservations
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -343,6 +380,64 @@ paths:
         404:
           description: Reservation not found
 
+  /api/reservations/bookByQuatrivago:
+    post:
+      summary: Book a reservation through Quatrivago
+      tags:
+        - Reservations
+      parameters:
+        - name: app_id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: client_id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: discountPercentage
+          in: query
+          required: false
+          schema:
+            type: number
+            default: 15
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                bedroomId:
+                  type: string
+                nbClients:
+                  type: integer
+                userId:
+                  type: string
+                startDate:
+                  type: string
+                  format: date-time
+                endDate:
+                  type: string
+                  format: date-time
+                totalPrice:
+                  type: number
+              required:
+                - bedroomId
+                - nbClients
+                - userId
+                - startDate
+                - endDate
+                - totalPrice
+      responses:
+        201:
+          description: Reservation created
+        400:
+          description: Missing app_id or client_id
+        401:
+          description: Invalid app_id or client_id
+
   # =========================
   # TODOS
   # =========================
@@ -352,6 +447,8 @@ paths:
       summary: Get all todos
       tags:
         - Todos
+      security:
+        - BearerAuth: []
       responses:
         200:
           description: Successful response
@@ -384,6 +481,8 @@ paths:
       summary: Create a new todo
       tags:
         - Todos
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
