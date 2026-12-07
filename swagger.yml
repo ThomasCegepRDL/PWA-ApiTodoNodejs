@@ -15,7 +15,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: JWT obtenu avec /api/auth/login
+      description: JWT obtenu avec /api/auth/login pour un utilisateur ayant le rôle admin
 
 paths:
 
@@ -95,8 +95,12 @@ paths:
       security:
         - BearerAuth: []
       responses:
-        204:
+        200:
           description: Successfully logged out
+        401:
+          description: Missing or invalid JWT
+        403:
+          description: Administrator role required
 
   /api/auth/me:
     get:
@@ -110,6 +114,8 @@ paths:
           description: Current user
         401:
           description: Unauthorized
+        403:
+          description: Administrator role required
 
 
   # =========================

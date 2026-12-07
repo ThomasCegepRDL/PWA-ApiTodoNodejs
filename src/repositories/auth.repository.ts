@@ -9,6 +9,20 @@ export class AuthRepository {
     return result[0] || null;
   }
 
+  async findIdentityAndRoleById(id: string) {
+    const result = await db.select({
+      id: users.id,
+      email: users.email,
+      firstName: users.firstName,
+      lastName: users.lastName,
+      role: userRoles.name,
+    }).from(users)
+      .innerJoin(userRoles, eq(users.roleId, userRoles.id))
+      .where(eq(users.id, id))
+      .limit(1);
+    return result[0] ?? null;
+  }
+
   async findByEmail(email: string): Promise<User> {
     const result = await db.select().from(users).where(eq(users.email, email));
     return result[0] || null;

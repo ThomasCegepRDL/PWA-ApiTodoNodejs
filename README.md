@@ -37,7 +37,14 @@ servers:
 
 ## Authentification et authorisation
 
-Ajoute un accès protégé à l'API à l'aide d'un register et un login. Petite nouveauté, tu dois gérer deux niveaux d'accès soit administrateur et utilisateur normal. Je te laisse voir les sites webs fournis sur moodle pour t'aider!
+Les opérations marquées d'un cadenas dans Swagger nécessitent un jeton Bearer
+obtenu avec `/api/auth/login` et un utilisateur dont le rôle dans `userRoles`
+est `admin`. Le rôle est vérifié en base de données à chaque requête : un jeton
+absent ou invalide retourne 401, et un utilisateur non administrateur reçoit 403.
+L'inscription et la connexion restent publiques.
+
+Les routes `getallbyquatrivago` et `bookByQuatrivago` ne nécessitent pas de
+jeton JWT, mais demandent les en-têtes `app_id` et `client_id`.
 
 ## Déploiement
 

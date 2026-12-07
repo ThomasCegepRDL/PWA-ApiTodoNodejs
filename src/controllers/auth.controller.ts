@@ -10,7 +10,7 @@ const authService = new AuthService();
 export class AuthController {
   register = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      if ((req as any).user) {
+      if (req.user) {
         return next(new AppError("You are already logged in", {
           statusCode: 403,
           code: "CANNOT_REGISTER_WHEN_LOGGED_IN",
@@ -44,11 +44,11 @@ export class AuthController {
 
   me = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      if (!(req as any).user) {
+      if (!req.user) {
         return next(new AuthentificationError("You are not logged in"));
       }
 
-      const user = await authService.getUserByEmail((req as any).user.email);
+      const user = await authService.getUserByEmail(req.user.email);
       const response = {
         message: 'You are logged in', user: {
           id: user?.id,

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import cron from 'node-cron';
 import request from 'supertest';
+import jwt from 'jsonwebtoken';
 import { eq } from 'drizzle-orm';
 import type { CreateBedroomRequest } from '../types/bedroom.types';
 
@@ -17,7 +18,19 @@ it('crée et conserve une chambre dans la base de l’API avec cron', {
   const { bedRooms, bedTypes } = await import('../db/schema');
   const { bedroomRouter } = await import('../routes/bedroom.routes');
   const { errorHandler } = await import('../middleware/error.middleware');
+  const { AuthRepository } = await import('../repositories/auth.repository');
   t.after(() => db.$client.end());
+
+  const previousSecret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = 'bedroom-database-test-secret';
+  t.after(() => {
+    if (previousSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousSecret;
+  });
+  t.mock.method(AuthRepository.prototype, 'findIdentityAndRoleById', async () => ({
+    id: 'test-admin', email: 'admin@example.test', firstName: 'Test', lastName: 'Admin', role: 'admin',
+  }));
+  const token = jwt.sign({ id: 'test-admin' }, process.env.JWT_SECRET);
 
   const [bed] = await db.select().from(bedTypes).limit(1);
   assert.ok(bed, 'La base doit contenir au moins un type de lit');
@@ -49,6 +62,7 @@ it('crée et conserve une chambre dans la base de l’API avec cron', {
       try {
         const response = await request(app)
           .post('/api/bedrooms/createbedroom')
+          .set('Authorization', `Bearer ${token}`)
           .send(chambre)
           .expect(201);
         assert.equal(typeof response.body.id, 'string');
