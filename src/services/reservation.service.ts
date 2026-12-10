@@ -59,7 +59,7 @@ export class ReservationService {
     return reservationRepository.cancelReservation(id);
   }
 
-  async bookByQuatrivago(reservation: CreateReservationRequest, discountPercentage: number = 15): Promise<ReservationResponse> {
+  async bookByQuatrivago(reservation: CreateReservationRequest): Promise<ReservationResponse> {
     const newReservationId = uuidv4();
     const now = new Date();
 
@@ -71,11 +71,11 @@ export class ReservationService {
       isCanceled: false,
       transactionId: null,
       status: "pending",
-      totalPrice: reservation.totalPrice * (1 - discountPercentage / 100),
+      totalPrice: reservation.totalPrice,
       createdAt: now,
       updatedAt: now
     };
-    await reservationRepository.bookByQuatrivago(newReservation, discountPercentage);
+    await reservationRepository.bookByQuatrivago(newReservation);
     return newReservation;
   }
   

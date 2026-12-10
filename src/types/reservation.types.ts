@@ -19,9 +19,6 @@ export interface CreateReservationRequest {
   userId: string;
   startDate: Date;
   endDate: Date;
-  isCanceled?: boolean;
-  transactionId?: string | null;
-  status?: string;
   totalPrice: number;
 }
 
