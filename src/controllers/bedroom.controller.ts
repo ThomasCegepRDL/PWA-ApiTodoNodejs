@@ -64,8 +64,8 @@ export class BedroomController {
 
     async getAllAvailableBedrooms(req: Request, res: Response, next: NextFunction) {
         try {
-            const start = new Date(req.query.start as string);
-            const end = new Date(req.query.end as string);
+            const start = new Date(req.body.startDate as string);
+            const end = new Date(req.body.endDate as string);
             const bedrooms = await bedroomService.getAllAvailableBedroom(start, end);
             res.status(200).json(bedrooms);
         } catch (error) {

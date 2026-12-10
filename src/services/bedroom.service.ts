@@ -50,7 +50,7 @@ export class BedroomService {
         return bedroomRepository.findAllByQuatrivago(bedroomType);
     }
 
-    async getAllAvailableBedroom(start: Date, end: Date): Promise<Bedroom[]> {
-        return bedroomRepository.getAllAvailableBedroom(start, end);
+    async getAllAvailableBedroom(startDate: Date, endDate: Date): Promise<Bedroom[]> {
+        return bedroomRepository.getAllAvailableBedroom(startDate, endDate);
     }
 }
