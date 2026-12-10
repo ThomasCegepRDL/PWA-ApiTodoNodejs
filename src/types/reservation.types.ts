@@ -37,8 +37,9 @@ export interface CancelReservationRequest {
 }
 
 export interface PaymentResponse {
-  transactionId: string,
-  status: string
+  transactionId: string;
+  status: string;
+  amount: number;
 }
 
 export interface ReservationResponse {

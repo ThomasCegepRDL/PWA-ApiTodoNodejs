@@ -12,6 +12,7 @@ export const bedroomRouter = (): Router => {
   router.get("/getbytype/:type", bedroomController.getBedroomByType);
   router.post("/createbedroom", authenticateAdmin, bedroomController.createBedroom);
   router.get("/getallbyquatrivago", apiMiddleware, bedroomController.getAllBedroomsByQuatrivago);
+  router.post("/getallavailable", apiMiddleware, bedroomController.getAllAvailableBedrooms);
 
   return router;
 };

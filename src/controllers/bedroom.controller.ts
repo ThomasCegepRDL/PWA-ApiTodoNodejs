@@ -61,4 +61,15 @@ export class BedroomController {
             next(error);
         }
     }
+
+    async getAllAvailableBedrooms(req: Request, res: Response, next: NextFunction) {
+        try {
+            const start = new Date(req.query.start as string);
+            const end = new Date(req.query.end as string);
+            const bedrooms = await bedroomService.getAllAvailableBedroom(start, end);
+            res.status(200).json(bedrooms);
+        } catch (error) {
+            next(error);
+        }
+    }
 }
