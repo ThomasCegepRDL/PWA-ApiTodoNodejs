@@ -427,23 +427,6 @@ paths:
       summary: Book a reservation through Quatrivago
       tags:
         - Reservations
-      parameters:
-        - name: app_id
-          in: header
-          required: true
-          schema:
-            type: string
-        - name: client_id
-          in: header
-          required: true
-          schema:
-            type: string
-        - name: discountPercentage
-          in: query
-          required: false
-          schema:
-            type: number
-            default: 15
       requestBody:
         required: true
         content:
