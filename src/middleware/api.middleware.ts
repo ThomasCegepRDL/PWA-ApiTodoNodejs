@@ -5,8 +5,8 @@
 import { Request, Response, NextFunction } from "express";
 
 export const apiMiddleware = (req: Request, res: Response, next: NextFunction) => {
-    const appId = req.headers['app_id'];
-    const clientId = req.headers['client_id'];
+    const appId = req.headers['x-app-id'];
+    const clientId = req.headers['x-client-id'];
 
     if (!appId || !clientId) {
         return res.status(400).json({ error: "Missing APP_ID or CLIENT_ID in headers" });

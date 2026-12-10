@@ -41,10 +41,11 @@ export class ReservationRepository {
   async bookByQuatrivago(reservationData: Reservation, discountPercentage: number = 15): Promise<CreateReservationRequest> {
     const discountedReservation = {
       ...reservationData,
+      userId: 'b3e430fc-f433-11f1-987f-0237cb5f6f3d',
       totalPrice: reservationData.totalPrice * (1 - discountPercentage / 100)
     };
     await db.insert(reservations).values(discountedReservation);
-    return this.mapReservation(discountedReservation);
+    return this.mapReservation(discountedReservation); 
   }
   
 
