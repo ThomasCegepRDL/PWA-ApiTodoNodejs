@@ -247,6 +247,52 @@ paths:
         401:
           description: Invalid app_id or client_id
 
+  /api/bedrooms/getallavailable:
+    post:
+      summary: Get available bedrooms for a date range
+      tags:
+        - Bedrooms
+      parameters:
+        - name: app_id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: client_id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: start
+          in: query
+          required: true
+          description: Start of the requested stay
+          schema:
+            type: string
+            format: date-time
+            example: "2027-01-10T14:00:00.000Z"
+        - name: end
+          in: query
+          required: true
+          description: End of the requested stay
+          schema:
+            type: string
+            format: date-time
+            example: "2027-01-15T11:00:00.000Z"
+      responses:
+        200:
+          description: List of available bedrooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        400:
+          description: Missing app_id or client_id
+        401:
+          description: Invalid app_id or client_id
+
 
   # =========================
   # RESERVATIONS
