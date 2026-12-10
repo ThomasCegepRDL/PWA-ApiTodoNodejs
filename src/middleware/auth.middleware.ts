@@ -3,7 +3,7 @@ import { verifyToken } from '../utils/jwt';
 import { AppError } from '../errors/AppError';
 import { AuthentificationError } from '../errors/AuthError';
 import { ForbiddenError } from '../errors/ForbiddenError';
-import { JsonWebTokenError } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 import { AuthRepository } from '../repositories/auth.repository';
 
 declare global {
@@ -52,7 +52,7 @@ export async function authenticateAdmin(req: Request, _res: Response, next: Next
   try {
     tokenPayload = verifyToken(match[1]);
   } catch (error) {
-    if (error instanceof JsonWebTokenError) {
+    if (error instanceof jwt.JsonWebTokenError) {
       return next(new AuthentificationError("Unauthorized"));
     }
     return next(error);

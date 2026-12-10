@@ -253,16 +253,6 @@ paths:
       tags:
         - Bedrooms
       parameters:
-        - name: app_id
-          in: header
-          required: true
-          schema:
-            type: string
-        - name: client_id
-          in: header
-          required: true
-          schema:
-            type: string
         - name: start
           in: query
           required: true
