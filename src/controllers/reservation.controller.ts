@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { CreateReservationRequest, ReservationResponse } from '../types/reservation.types';
 import { ReservationService } from '../services/reservation.service';
 import { AppError } from '../errors/AppError';
+import { AuthentificationError } from '../errors/AuthError';
 import { ValidationError } from '../errors/ValidationError';
 
 const reservationService = new ReservationService();
@@ -18,7 +19,14 @@ export class ReservationController {
 
     async createReservation(req: Request, res: Response, next: NextFunction) {
         try {
-            const reservationData = req.body as CreateReservationRequest;
+            if (!req.user) {
+              return next(new AuthentificationError("Unauthorized"));
+            }
+
+            const reservationData = {
+                ...req.body,
+                userId: req.user.id,
+                } as CreateReservationRequest;
             const newReservation: ReservationResponse = await reservationService.createReservation(reservationData);
             res.status(201).json(newReservation);
         } catch (error) {
