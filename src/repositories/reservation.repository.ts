@@ -38,17 +38,45 @@ export class ReservationRepository {
     return this.findById(id);
   }
 
-  async bookByQuatrivago(reservationData: Reservation, discountPercentage: number = 15): Promise<CreateReservationRequest> {
-    const discountedReservation = {
-      ...reservationData,
-      userId: 'b3e430fc-f433-11f1-987f-0237cb5f6f3d',
-      totalPrice: reservationData.totalPrice * (1 - discountPercentage / 100)
-    };
-    await db.insert(reservations).values(discountedReservation);
-    return this.mapReservation(discountedReservation); 
-  }
-  
+  // Avec l'aide de l'IA pour la partie des erreurs MySQL
+  // Cette fonction permet de réserver via Quatrivago avec des données de réservation spécifiques
+  // Elle applique également un utilisateur par défaut et initialise certains champs avant l'insertion dans la base de données.
+  async bookByQuatrivago(
+  reservationData: Reservation
+): Promise<CreateReservationRequest> {
 
+  const discountedReservation = {
+    ...reservationData,
+    userId: 'b3e430fc-f433-11f1-987f-0237cb5f6f3d',
+    transactionId: null,
+    status: "pending",
+    isCanceled: false
+  };
+
+  try {
+    await db.insert(reservations).values(discountedReservation);
+
+    return this.mapReservation(discountedReservation);
+
+  } catch (error: any) {
+
+    console.error("===== ERREUR MYSQL =====");
+
+    const dbError = error.cause ?? error;
+
+    //IA 
+    console.error("Code :", dbError.code);
+    console.error("Numéro :", dbError.errno);
+    console.error("Message :", dbError.sqlMessage);
+    console.error("SQL State :", dbError.sqlState);
+
+    console.error("Erreur complète :", dbError);
+
+    throw error;
+  }
+}
+  
+  // Cette fonction mappe une ligne de la table reservations vers un objet Reservation
     private mapReservation(reservation: (typeof reservations.$inferSelect)): Reservation {
         if (!reservation) throw new Error("Failed to map reservation");
         return {

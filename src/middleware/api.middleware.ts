@@ -1,7 +1,3 @@
-/**
- * Middleware pour la gestion du APP_ID et CLIENT_ID dans les requêtes API
- */
-
 import { Request, Response, NextFunction } from "express";
 
 export const apiMiddleware = (req: Request, res: Response, next: NextFunction) => {

@@ -1,5 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 
+// Fonction middleware pour gérer les erreurs dans l'application Express 
+// Repris depuis le projet précédent pour gérer les erreurs de manière centralisée dans Express
+
 export interface AppError extends Error {
   statusCode?: number;
   isOperational?: boolean;
