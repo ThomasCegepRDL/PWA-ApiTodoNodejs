@@ -36,7 +36,7 @@ export class BedroomController {
             res.status(201).json(newBedroom);
         } catch (error) {
             next(error);
-        }
+        }   
     }
 
     async getBedroomByType(req: Request, res: Response, next: NextFunction) {
@@ -45,6 +45,19 @@ export class BedroomController {
             const bedroom = await bedroomService.getBedroomByType(bedroomType);
             if (!bedroom) {
                 return next(new AppError(`Bedroom with type ${bedroomType} not found`));
+            }
+            res.status(200).json(bedroom);
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async getBedroomByBedType(req: Request, res: Response, next: NextFunction) {
+        try {
+            const bedroomType = Array.isArray(req.params.type) ? req.params.type[0] : req.params.type;
+            const bedroom = await bedroomService.getBedroomByBedType(bedroomType);
+            if (!bedroom) {
+                return next(new AppError(`Bedroom with bed type ${bedroomType} not found`));
             }
             res.status(200).json(bedroom);
         } catch (error) {

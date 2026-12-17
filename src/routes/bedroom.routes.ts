@@ -10,6 +10,7 @@ export const bedroomRouter = (): Router => {
   router.get("/getall", bedroomController.getAllBedrooms);
   router.get("/getbyid/:id", bedroomController.getBedroomById);
   router.get("/getbytype/:type", bedroomController.getBedroomByType);
+  router.get("/getbybedtype/:type", bedroomController.getBedroomByBedType);
   router.post("/createbedroom", authenticateAdmin, bedroomController.createBedroom);
   router.get("/getallbyquatrivago", apiMiddleware, bedroomController.getAllBedroomsByQuatrivago);
   router.post("/getallavailable", apiMiddleware, bedroomController.getAllAvailableBedrooms);

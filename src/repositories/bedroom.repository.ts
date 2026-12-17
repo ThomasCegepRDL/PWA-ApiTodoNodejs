@@ -18,6 +18,11 @@ export class BedroomRepository {
         return this.mapBedroom(result[0] ?? null);
     }
 
+    async findByBedType(bedroomType: string): Promise<Bedroom | null> {
+        const result = await db.select().from(bedRooms).where(eq(bedRooms.bedroomType, bedroomType));
+        return this.mapBedroom(result[0] ?? null);
+    }
+
     async findByNumber(bedroomNumber: number): Promise<Bedroom | null> {
       const result = await db.select().from(bedRooms).where(eq(bedRooms.bedroomNumber, bedroomNumber));
       return this.mapBedroom(result[0] ?? null);

@@ -24,6 +24,10 @@ export class BedroomService {
         return bedroomRepository.findByType(bedroomType);
     }
 
+    async getBedroomByBedType(bedroomType: string): Promise<Bedroom | null> {
+        return bedroomRepository.findByBedType(bedroomType);
+    }
+
     async createBedroom(bedroom: CreateBedroomRequest): Promise<BedroomResponse> {
         const existingBedroom = await bedroomRepository.findByNumber(bedroom.bedroomNumber);
         if (existingBedroom) {
